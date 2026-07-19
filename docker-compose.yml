@@ -1,0 +1,28 @@
+services:
+  foundry:
+    image: felddy/foundryvtt:14
+    container_name: foundry
+    restart: unless-stopped
+    ports:
+      - 30000:30000
+    volumes:
+      - /mnt/containers/foundryvtt/config:/data
+      - /mnt/dnd:/dndFiles
+    environment:
+      - FOUNDRY_PASSWORD=${FOUNDRY_PASS}
+      - FOUNDRY_USERNAME=${FOUNDRY_USER}
+      - CONTAINER_PRESERVE_CONFIG=true
+      - TZ=${TZ}
+      - FOUNDRY_UID=${FOUNDRY_UID}
+      - FOUNDRY_GID=${FOUNDRY_GID}
+      - CONTAINER_PRESERVE_OWNER=/data/Data/personal_data
+    healthcheck:
+      test: ["CMD", "curl", "-s", "--fail", "http://localhost:30000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

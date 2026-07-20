@@ -6,7 +6,10 @@ services:
     ports:
       - 30000:30000
     volumes:
-      - /mnt/containers/foundryvtt/config:/data
+      # N100-local on purpose: LevelDB (worlds) on the NFS share is the same
+      # class of problem that bit pocket-id and audiobookshelf. Bulk assets
+      # (/mnt/dnd) stay on the NAS mount.
+      - /home/hematic/docker-containers/foundryvtt/config:/data
       - /mnt/dnd:/dndFiles
     environment:
       - FOUNDRY_PASSWORD=${FOUNDRY_PASS}
